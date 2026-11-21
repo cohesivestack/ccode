@@ -31,6 +31,9 @@ interface Context {
   parseJSONFromBytes(jsonBytes: number[]): Record<string, any>;
   parseJSONFromString(jsonString: string): Record<string, any>;
   parseJSONFromFile(filePath: string): Record<string, any>;
+  parseYAMLFromBytes(yamlBytes: number[]): Record<string, any>;
+  parseYAMLFromString(yamlString: string): Record<string, any>;
+  parseYAMLFromFile(filePath: string): Record<string, any>;
   parseOpenAPIFromBytes(specBytes: number[]): OpenAPIRaw.Document;
   parseOpenAPIFromString(spec: string): OpenAPIRaw.Document;
   parseOpenAPIFromFile(filePath: string): OpenAPIRaw.Document;
@@ -509,6 +512,25 @@ Parses JSON and returns a JavaScript object. The root JSON value must be an obje
 ```ts
 const settings = ctx.parseJSONFromFile("data/settings.json");
 ```
+
+## parseYAMLFrom*
+
+Parses YAML and returns a plain JavaScript object using `go.yaml.in/yaml/v4`.
+The root must be a mapping, and mapping keys must be strings. File paths are
+relative to `ccode_path`. The first YAML document is parsed.
+
+```ts
+const settings = ctx.parseYAMLFromFile("data/settings.yaml");
+const inline = ctx.parseYAMLFromString("name: service\nenabled: true\n");
+const fromBytes = ctx.parseYAMLFromBytes([97, 58, 32, 49]); // a: 1
+```
+
+Nested mappings and sequences become JavaScript objects and arrays. Mapping key
+order is preserved, subject to JavaScript's ordering of integer-like keys.
+Anchors, aliases, and merge keys are supported; explicit keys take precedence
+over merged keys. Merged keys follow explicit keys in source order. Timestamps
+become RFC 3339 strings. Invalid YAML, duplicate keys, non-object roots, and
+missing files throw a catchable `GoError`, like the JSON helpers.
 
 ## loadOpenAPIFrom*
 
