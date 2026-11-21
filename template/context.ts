@@ -18,6 +18,9 @@ export interface Context {
   parseJSONFromBytes: (jsonBytes: number[]) => Record<string, any>;
   parseJSONFromString: (jsonString: string) => Record<string, any>;
   parseJSONFromFile: (filePath: string) => Record<string, any>;
+  parseYAMLFromBytes: (yamlBytes: number[]) => Record<string, any>;
+  parseYAMLFromString: (yamlString: string) => Record<string, any>;
+  parseYAMLFromFile: (filePath: string) => Record<string, any>;
   parseOpenAPIFromBytes: (specBytes: number[]) => OpenAPIRaw.Document;
   parseOpenAPIFromString: (spec: string) => OpenAPIRaw.Document;
   parseOpenAPIFromFile(filePath: string): OpenAPIRaw.Document;

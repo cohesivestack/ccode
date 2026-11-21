@@ -206,6 +206,15 @@ func (ctx *RunnerContext) toValue(runtime *goja.Runtime) (goja.Value, error) {
 	if err := object.Set("parseJSONFromFile", ctx.ParseJSONFromFile); err != nil {
 		return nil, fmt.Errorf("set runner context functions: %w", err)
 	}
+	if err := object.Set("parseYAMLFromBytes", ctx.ParseYAMLFromBytes); err != nil {
+		return nil, fmt.Errorf("set runner context functions: %w", err)
+	}
+	if err := object.Set("parseYAMLFromString", ctx.ParseYAMLFromString); err != nil {
+		return nil, fmt.Errorf("set runner context functions: %w", err)
+	}
+	if err := object.Set("parseYAMLFromFile", ctx.ParseYAMLFromFile); err != nil {
+		return nil, fmt.Errorf("set runner context functions: %w", err)
+	}
 	if err := object.Set("parseOpenAPIFromBytes", ctx.ParseOpenAPIFromBytes); err != nil {
 		return nil, fmt.Errorf("set runner context functions: %w", err)
 	}
