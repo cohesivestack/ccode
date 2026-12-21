@@ -104,6 +104,50 @@ workspace-unique accelerator IDs. Write a guide whenever downstream adaptation i
 required, describing the changes, preserved behavior, and validation. Do not add
 empty guides or placeholder templates merely to satisfy a scaffold.
 
+## Mark custom regions in accelerated artifacts
+
+Use paired comments with matching, stable, descriptive names that are unique within
+the artifact. Follow the project's existing marker convention when available.
+Otherwise use `BEGIN_CUSTOM <name>` and `END_CUSTOM <name>` with the target
+format's comment syntax. The comments mark boundaries, and the code between
+them remains active.
+
+Place regions where the guide calls for customization, and document what belongs
+in each region. Use a region inside a generated function for a specific extension
+such as additional validation, and a file-level region for custom functions,
+types, or other declarations. Keep generated signatures, control flow, and
+default behavior outside the regions. An artifact can have both kinds.
+
+```ts
+export function validate(record: { name?: string }): string[] {
+  const errors: string[] = [];
+  if (!record.name) errors.push("Name is required.");
+
+  // BEGIN_CUSTOM additional-validation
+  // END_CUSTOM additional-validation
+
+  return errors;
+}
+
+// BEGIN_CUSTOM validation-helpers
+// END_CUSTOM validation-helpers
+```
+
+In HTML and other markup, place regions where the format permits comments and
+custom content is expected. This region accepts additional `<li>` elements.
+
+```html
+<ul class="navigation">
+  <li><a href="/">Home</a></li>
+  <!-- BEGIN_CUSTOM additional-navigation-items -->
+  <!-- END_CUSTOM additional-navigation-items -->
+</ul>
+```
+
+For formats without comment syntax, document an extension mechanism supported by
+the format or project. If none exists, expose customization through the template
+or its inputs.
+
 ## Validate and hand off
 
 Inspect the completed source and relevant `tsconfig.json` settings, then rerun
